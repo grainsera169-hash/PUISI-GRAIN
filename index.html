@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>By. GrainBSR — Langit, Jalan, dan Cerita</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:#111;color:#eee}
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(#0002,#0009),url("cover.png") center/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#111 100%)}
+.hero-content{position:relative;z-index:2;max-width:850px;padding:30px}
+.kicker{letter-spacing:4px;font-size:13px;color:#f1d19b;margin-bottom:15px}
+h1{font-size:clamp(55px,10vw,110px);font-weight:400;text-shadow:0 5px 25px #000}
+.hero h2{font-weight:400;font-size:clamp(20px,3vw,30px);margin:10px 0}
+.hero p{line-height:1.8;max-width:650px;margin:20px auto 30px}
+.btn{display:inline-block;padding:13px 28px;border-radius:30px;background:#e3c18c;color:#201b15;text-decoration:none}
+header{position:sticky;top:0;z-index:10;padding:18px 6%;background:#111e;backdrop-filter:blur(12px);display:flex;justify-content:space-between;border-bottom:1px solid #ffffff18}
+header h2{font-weight:400} nav a{color:#ddd;text-decoration:none;margin-left:22px}
+.wrap{max-width:1200px;margin:auto;padding:70px 5%}
+.section-title{text-align:center;margin-bottom:35px}.section-title h2{font-size:42px;font-weight:400}.section-title p{color:#aaa;margin-top:10px}
+.layout{display:grid;grid-template-columns:1fr 1.3fr;gap:25px}
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-height:680px;overflow:auto;padding-right:6px}
+.card{background:#1b1b1b;border:1px solid #ffffff10;border-radius:12px;padding:18px;cursor:pointer;transition:.2s}
+.card:hover,.card.active{border-color:#dcb87f;background:#24221e;transform:translateY(-2px)}
+.num{color:#dcb87f;font-size:12px;letter-spacing:2px}.card h3{font-size:19px;font-weight:400;margin:8px 0}.card small{color:#999}
+.reader{background:#191919;border:1px solid #ffffff18;border-radius:15px;min-height:500px;display:flex;flex-direction:column}
+.reader-main{padding:45px;flex:1}.reader-date{color:#dcb87f;font-size:12px;letter-spacing:2px}.reader h3{font-size:40px;font-weight:400;margin:12px 0 25px}
+.text{white-space:pre-line;line-height:2;font-size:18px;color:#ddd}.author{text-align:right;color:#aaa;font-style:italic;margin-top:35px}
+.controls{border-top:1px solid #ffffff12;padding:16px;display:flex;justify-content:space-between;gap:10px}.controls button{background:#111;border:1px solid #ffffff20;color:#eee;padding:11px 18px;border-radius:25px;cursor:pointer}.controls button:hover{border-color:#dcb87f;color:#dcb87f}
+.about{background:#181818;border-top:1px solid #ffffff10}.about-box{max-width:800px;text-align:center;line-height:1.9;color:#bbb}
+footer{text-align:center;padding:45px 20px;color:#888;border-top:1px solid #ffffff10}
+@media(max-width:800px){header nav{display:none}.layout{grid-template-columns:1fr}.list{max-height:none}.reader-main{padding:30px 24px}.reader h3{font-size:32px}.text{font-size:17px}}
+@media(max-width:500px){.list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="hero" id="beranda">
+<div class="hero-content">
+<div class="kicker">KUMPULAN PUISI • 21 JULI — 21 AGUSTUS 2026</div>
+<h1>GrainBSR</h1>
+<h2>Langit, Jalan, dan Cerita</h2>
+<p>Seorang anak muda, sebuah kota baru, perjalanan dari jauh, dan cerita-cerita kecil yang berubah menjadi bait.</p>
+<a class="btn" href="#puisi">📖 Baca Puisi</a>
+</div>
+</section>
+<header><h2>By. GrainBSR</h2><nav><a href="#beranda">Beranda</a><a href="#puisi">Puisi</a><a href="#tentang">Tentang</a></nav></header>
+<main>
+<section class="wrap" id="puisi">
+<div class="section-title"><h2>Daftar Puisi</h2><p>32 hari, 32 halaman, satu perjalanan.</p></div>
+<div class="layout"><div class="list" id="list"></div>
+<article class="reader"><div class="reader-main"><div class="reader-date" id="date"></div><h3 id="title"></h3><div class="text" id="text"></div><div class="author">— GrainBSR</div></div>
+<div class="controls"><button onclick="prev()">← Sebelumnya</button><button onclick="next()">Berikutnya →</button></div></article>
+</div>
+</section>
+<section class="about" id="tentang"><div class="wrap about-box"><h2 style="font-weight:400;margin-bottom:15px">Tentang Buku</h2>
+<p>Buku digital ini berisi catatan perjalanan GrainBSR dari 21 Juli hingga 21 Agustus 2026: meninggalkan tempat lama, mengenal Surabaya, bertemu orang-orang baru, membawa mimpi, dan belajar berjalan sebagai anak muda.</p></div></section>
+</main>
+<footer><p>“Menulis adalah cara melangkah tanpa harus meninggalkan tempat.”</p><p style="margin-top:12px">© 2026 By. GrainBSR • Semua hak cipta dilindungi.</p></footer>
+<script>
+const poems = [{"date":"21 Juli 2026","title":"Di Atas 30.000 Kaki","text":"Di antara awan dan birunya langit,\naku meninggalkan tanah yang pernah kupanggil rumah.\nDi bawah sana, kenangan masih tinggal,\nsementara di depan, perjalanan menunggu.\n\nAku terbang membawa harapan,\nmenuju cerita yang belum pernah kutulis.\nMungkin perjalanan ini bukan sekadar pergi,\ntetapi cara hidup mengenalkanku pada diriku sendiri."},
+{"date":"22 Juli 2026","title":"Hai Surabaya","text":"Hai Surabaya,\naku datang membawa langkah yang belum mengenal jalanmu.\nKota ini terasa asing,\nnamun mungkin tidak untuk selamanya.\n\nDi antara panas dan ramainya jalan,\naku belajar membaca arah.\nMungkin sebuah kota bukan tentang tempat,\ntetapi tentang cerita yang kita temukan di dalamnya."},
+{"date":"23 Juli 2026","title":"Langkah Pertama","text":"Satu langkah, kemudian satu langkah lagi,\nbegitulah perjalanan dimulai.\nTak semua arah harus langsung kupahami,\ntak semua tujuan harus segera kutemui.\n\nHari ini aku hanya ingin berjalan,\nmembawa mimpi yang belum selesai.\nSebab setiap perjalanan besar\nselalu dimulai dari keberanian kecil."},
+{"date":"24 Juli 2026","title":"Sebuah Nama di Perjalanan","text":"Hai Tiara,\nnamamu datang seperti sebuah halaman\nyang belum selesai kubaca.\nAda cerita yang ingin kutulis,\nada kata yang masih kusimpan.\n\nEntah akan menjadi kenangan,\natau sekadar nama yang pernah tinggal\ndi antara perjalanan dan bait-bait puisiku."},
+{"date":"25 Juli 2026","title":"Kota yang Baru","text":"Kota ini baru bagiku,\njalan-jalannya belum hafal namaku.\nNamun setiap pagi\naku mulai mengenal wajahnya.\n\nDi sini aku belajar,\nbahwa tempat baru bisa menjadi awal.\nDan mungkin suatu hari nanti,\njalan ini akan terasa seperti rumah."},
+{"date":"26 Juli 2026","title":"Anak Muda yang Berjalan","text":"Aku masih muda,\nmasih banyak jalan yang belum kutempuh.\nKadang berjalan dengan keyakinan,\nkadang hanya dengan keberanian.\n\nTidak perlu tahu seluruh tujuan,\ncukup tahu bahwa aku harus melangkah.\nSebab masa depan tidak selalu memanggil,\nkadang ia menunggu kita mendatanginya."},
+{"date":"27 Juli 2026","title":"Langit Hari Ini","text":"Langit hari ini begitu luas,\nseakan ingin mengajarkanku tentang kemungkinan.\nAwan bergerak tanpa takut kehilangan arah,\nangin berjalan tanpa meminta izin.\n\nMungkin hidup juga begitu.\nKita tidak harus mengetahui semuanya.\nCukup terus bergerak,\ndan percaya bahwa jalan akan menemukan jalannya sendiri."},
+{"date":"28 Juli 2026","title":"Di Antara Jalan","text":"Di antara jalan yang ramai,\naku menemukan diriku yang sedang belajar.\nBelajar menjadi kuat,\nbelajar menjadi tenang.\n\nOrang-orang berlalu,\nkendaraan datang dan pergi.\nNamun aku tetap berjalan,\nmembawa cerita yang hanya aku mengerti."},
+{"date":"29 Juli 2026","title":"Sebelum Hari Berganti","text":"Sebelum hari berganti,\naku ingin mengingat sore ini.\nTentang langkah yang sederhana,\ntentang langit yang perlahan gelap.\n\nAda hari yang harus dilewati,\nada cerita yang harus disimpan.\nDan malam mengajarkanku,\nbahwa esok selalu memberi kesempatan lagi."},
+{"date":"30 Juli 2026","title":"Hai Air","text":"Hai Air,\nkau mengalir tanpa banyak bertanya.\nMelewati batu,\nmenyusuri jalan yang tak selalu mudah.\n\nAjarkan aku untuk tetap bergerak,\nmeski dunia tidak selalu memberi jalan.\nSebab seperti air,\naku ingin terus menemukan arah\ntanpa kehilangan diriku sendiri."},
+{"date":"31 Juli 2026","title":"Akhir Juli","text":"Juli hampir selesai,\nnamun perjalanan belum berhenti.\nAda banyak hal yang belum kupahami,\nada banyak mimpi yang masih menunggu.\n\nKubiarkan bulan ini pergi\nmembawa semua lelah dan ragu.\nAgustus akan datang,\ndan aku ingin menyambutnya dengan langkah baru."},
+{"date":"1 Agustus 2026","title":"Selamat Datang Agustus","text":"Selamat datang, Agustus.\nBulan baru, halaman baru.\nAku datang tanpa janji besar,\nhanya dengan tekad untuk terus tumbuh.\n\nJika kemarin penuh pertanyaan,\nbiarlah hari ini menjadi jawaban.\nAku tidak harus sempurna,\naku hanya harus terus berjalan."},
+{"date":"2 Agustus 2026","title":"Pagi di Kota Orang","text":"Pagi datang di kota orang,\nmatahari menyentuh jalan yang belum akrab.\nAku membuka hari\ndengan doa dan harapan.\n\nMungkin aku jauh dari rumah,\ntetapi mimpi membuatku tetap dekat.\nKarena rumah bukan hanya tempat pulang,\nmelainkan alasan untuk terus berjuang."},
+{"date":"3 Agustus 2026","title":"Tas di Punggung","text":"Ada tas di punggungku,\nada mimpi di dalam kepalaku.\nTak banyak yang kubawa,\nnamun cukup untuk memulai.\n\nSetiap langkah terasa sederhana,\nnamun menyimpan masa depan.\nAku berjalan sebagai anak muda,\nyang sedang belajar menjadi seseorang."},
+{"date":"4 Agustus 2026","title":"Tentang Pulang","text":"Pulang bukan selalu tentang kembali,\nkadang pulang adalah menemukan ketenangan.\nDi tengah kota yang ramai,\naku mencari tempat untuk mengerti diri.\n\nMungkin suatu hari aku akan kembali,\ndengan cerita yang jauh lebih panjang.\nDan saat itu,\naku tahu perjalanan ini tidak sia-sia."},
+{"date":"5 Agustus 2026","title":"Surabaya Setelah Hujan","text":"Surabaya setelah hujan\nmemiliki cerita yang berbeda.\nJalan basah memantulkan cahaya,\nlangit menyimpan warna yang tenang.\n\nAku berjalan pelan,\nmenikmati kota tanpa terburu-buru.\nKadang keindahan memang sederhana,\nasal kita mau berhenti sebentar."},
+{"date":"6 Agustus 2026","title":"Nama-Nama Baru","text":"Hari demi hari,\naku mengenal nama-nama baru.\nWajah-wajah yang sebelumnya asing\nperlahan menjadi bagian dari cerita.\n\nMungkin tidak semua akan tinggal selamanya,\ntetapi setiap pertemuan punya arti.\nSebab perjalanan bukan hanya tentang tempat,\nmelainkan tentang manusia yang kita temui."},
+{"date":"7 Agustus 2026","title":"Teman Seperjalanan","text":"Kita berjalan di jalan yang sama,\nmeski tujuan mungkin berbeda.\nAda tawa,\nada cerita,\nada diam yang tetap terasa nyaman.\n\nTerima kasih untuk mereka\nyang membuat kota baru terasa lebih ramah.\nKarena perjalanan akan lebih indah\nketika tidak dijalani sendirian."},
+{"date":"8 Agustus 2026","title":"Di Bawah Langit yang Sama","text":"Meski jauh dari rumah,\naku masih melihat langit yang sama.\nBintang-bintang tetap datang,\nbulan tetap menjaga malam.\n\nJarak ternyata tidak selalu memisahkan.\nKadang ia hanya mengajarkan\nbetapa berharganya tempat\nyang pernah kita tinggalkan."},
+{"date":"9 Agustus 2026","title":"Mimpi yang Kubawa","text":"Aku membawa mimpi\nseperti seseorang membawa cahaya.\nKecil, tetapi cukup\nuntuk menerangi langkah.\n\nTidak semua orang akan mengerti,\ntidak semua jalan akan mudah.\nNamun mimpi ini milikku,\ndan aku ingin memperjuangkannya."},
+{"date":"10 Agustus 2026","title":"Hari yang Panjang","text":"Hari ini terasa panjang,\nnamun aku berhasil melewatinya.\nAda lelah yang tidak terlihat,\nada perjuangan yang tidak diceritakan.\n\nAku belajar menghargai diriku sendiri,\nbukan karena selalu menang,\ntetapi karena tetap berdiri\nsetelah hari yang berat."},
+{"date":"11 Agustus 2026","title":"Catatan Kecil","text":"Catatan kecil untuk diriku:\njangan terlalu takut pada masa depan.\nKau belum sampai di sana,\njadi tidak perlu memikirkan semuanya hari ini.\n\nNikmati langkah yang sedang dijalani.\nBelajar dari kesalahan.\nDan jangan lupa,\nkau sudah berjalan sejauh ini."},
+{"date":"12 Agustus 2026","title":"Satu Nama, Banyak Cerita","text":"Ada nama yang hanya disebut sekali,\nnamun tinggal lama dalam ingatan.\nAda pertemuan yang singkat,\nnamun meninggalkan banyak cerita.\n\nMungkin memang begitu hidup:\ntidak semua yang datang harus tinggal.\nSebagian hadir\nuntuk mengajarkan sesuatu."},
+{"date":"13 Agustus 2026","title":"Surat untuk Rumah","text":"Rumah,\naku sedang jauh darimu.\nNamun setiap malam\nnamamu masih hadir dalam doa.\n\nAku sedang belajar berdiri sendiri,\nbelajar menghadapi dunia.\nJangan khawatir,\naku akan pulang membawa cerita."},
+{"date":"14 Agustus 2026","title":"Anak Rantau","text":"Menjadi anak rantau\nadalah belajar mengenal kesunyian.\nTidak semua hari penuh tawa,\ntidak semua malam mudah.\n\nNamun dari kejauhan,\naku menemukan keberanian.\nAku belajar bahwa tumbuh\nsering kali dimulai dari rasa kehilangan nyaman."},
+{"date":"15 Agustus 2026","title":"Jalan yang Belum Selesai","text":"Jalan ini belum selesai,\ndan aku belum tahu ujungnya.\nMasih ada belokan,\nmasih ada persimpangan.\n\nBiarlah.\nAku tidak harus terburu-buru.\nSelama langkahku masih menuju mimpi,\naku akan terus berjalan."},
+{"date":"16 Agustus 2026","title":"Besok Indonesia","text":"Besok Indonesia kembali mengingat\nbahwa kemerdekaan dibangun oleh keberanian.\nAku masih muda,\ntetapi aku punya mimpi untuk negeri ini.\n\nBelajar adalah caraku berjuang,\nberbuat baik adalah caraku menjaga.\nSebab Indonesia bukan hanya sejarah,\ntetapi masa depan yang sedang kita tulis."},
+{"date":"17 Agustus 2026","title":"Untuk Indonesia","text":"Merah dan putih berkibar,\nlangit menjadi saksi.\nDi usia muda ini,\naku ingin belajar memberi arti.\n\nBukan dengan kata-kata besar,\ntetapi dengan langkah nyata.\nMenjadi generasi yang berani bermimpi,\ndan berani bertanggung jawab."},
+{"date":"18 Agustus 2026","title":"Satu Hari Setelah Merdeka","text":"Satu hari setelah perayaan,\nperjalanan tetap harus berjalan.\nBendera boleh turun,\ntetapi semangat tidak boleh padam.\n\nAku kembali pada langkah,\nkembali pada mimpi.\nKarena mencintai negeri\njuga berarti mempersiapkan masa depan."},
+{"date":"19 Agustus 2026","title":"Hari Ini, Aku Masih Berjalan","text":"Hari ini aku masih berjalan,\nmasih mencari arah,\nmasih belajar tentang dunia\ndan tentang diriku sendiri.\n\nDari langit yang jauh,\ndari Surabaya yang baru,\naku menulis satu hal:\nperjalanan ini baru dimulai."}
+,{"date":"20 Agustus 2026","title":"Besok yang Belum Kutahu","text":"Besok masih menjadi rahasia,\ndan aku tidak ingin terburu-buru membukanya.\nHari ini sudah cukup\nuntuk membuat satu langkah lagi.\n\nJika nanti jalan berubah,\naku akan belajar menyesuaikan.\nJika mimpi terasa jauh,\naku akan mengingat alasan mengapa aku mulai."}
+,{"date":"21 Agustus 2026","title":"Sampai Hari Ini","text":"Sampai hari ini,\naku masih berdiri di jalan yang sama,\nmeski langkahku telah membawa\nbegitu banyak cerita.\n\nDari langit hingga jalan Surabaya,\ndari pertemuan hingga kesunyian,\nsemua menjadi halaman.\n\nDan jika seseorang bertanya,\nke mana perjalanan ini akan pergi,\naku akan menjawab:\naku belum tahu,\ntetapi aku masih berjalan."}];
+let current=0;
+const list=document.getElementById("list");
+poems.forEach((p,i)=>{
+ const el=document.createElement("div"); el.className="card";
+ el.innerHTML=`<div class="num">PUISI ${String(i+1).padStart(2,"0")}</div><h3>${p.title}</h3><small>${p.date}</small>`;
+ el.onclick=()=>show(i); list.appendChild(el);
+});
+function show(i){current=(i+poems.length)%poems.length;const p=poems[current];
+document.getElementById("date").textContent=p.date;document.getElementById("title").textContent=p.title;document.getElementById("text").textContent=p.text;
+document.querySelectorAll(".card").forEach((c,n)=>c.classList.toggle("active",n===current));}
+function next(){show(current+1)} function prev(){show(current-1)} show(0);
+</script>
+</body>
+</html>
